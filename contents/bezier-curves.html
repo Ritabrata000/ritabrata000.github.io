@@ -38,12 +38,14 @@
             \]
         </section>
 
-        <h3>Bernstein Approximation Theorem</h3>
-        <p>If \(f\in C[0,1]\), then
-        \[
-        \boxed{\lim_{n\to\infty}\|B_n(f)-f\|_\infty=0.}
-        \]
-        Thus, Bernstein polynomials converge uniformly to \(f\) on \([0,1]\).</p>
+        <section class="theorem-box">
+            <h3>Bernstein Approximation Theorem</h3>
+            <p>If \(f\in C[0,1]\), then
+            \[
+            \boxed{\lim_{n\to\infty}\|B_n(f)-f\|_\infty=0.}
+            \]
+            Thus, Bernstein polynomials converge uniformly to \(f\) on \([0,1]\).</p>
+        </section>
 
         <hr>
 
@@ -61,15 +63,21 @@
 
         <h3>Important Properties</h3>
 
-        <p><strong>Endpoint Interpolation:</strong> The Bézier curve passes through its first and last control points:
-        \[
-        B(0)=P_0,\qquad B(1)=P_n.
-        \]</p>
+        <section class="property-box">
+            <h3>Endpoint Interpolation</h3>
+            <p>The Bézier curve passes through its first and last control points:
+            \[
+            B(0)=P_0,\qquad B(1)=P_n.
+            \]</p>
+        </section>
 
-        <p><strong>Convex Hull Property:</strong> Since \(b_{k,n}(t)\geq0\) and \(\sum_{k=0}^{n}b_{k,n}(t)=1\), the Bézier curve is a convex combination of its control points. Hence,
-        \[
-        \boxed{B(t)\in\operatorname{Conv}\{P_0,P_1,\ldots,P_n\}.}
-        \]</p>
+        <section class="property-box">
+            <h3>Convex Hull Property</h3>
+            <p>Since \(b_{k,n}(t)\geq0\) and \(\sum_{k=0}^{n}b_{k,n}(t)=1\), the Bézier curve is a convex combination of its control points. Hence,
+            \[
+            \boxed{B(t)\in\operatorname{Conv}\{P_0,P_1,\ldots,P_n\}.}
+            \]</p>
+        </section>
 
     </article>
 
@@ -78,6 +86,7 @@
 
 <footer>
     <p>Mathematical Notes Library</p>
+    <p>Definitions · Theorems · Mathematical Notes</p>
 </footer>
 </body>
 </html>
