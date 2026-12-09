@@ -5,50 +5,109 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#183b35">
-    <title>Mathematical Notes Library</title>
+    <title>Personal Profile</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <header class="site-header">
-        <h1>Mathematical Notes Library</h1>
-        <p>Under Construction</p>
-    </header>
 
-    <main class="container">
-        <section class="intro">
-            <h2>Mathematical Notes</h2>
-            <p>Under Construction.</p>
+<header class="site-header">
+    <h1>Personal Profile</h1>
+    <p>Mathematics · Writing · Interests</p>
+</header>
+
+<div class="profile-layout">
+
+    <aside class="sidebar">
+        <h2>Menu</h2>
+
+        <button class="nav-item active" onclick="showSection('about', this)">
+            About
+        </button>
+
+        <button class="nav-item" onclick="showSection('writing', this)">
+            Writing
+        </button>
+
+        <button class="nav-item" onclick="showSection('others', this)">
+            Others
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <!-- About -->
+        <section id="about" class="content-section active">
+            <h2>About Me</h2>
+            <p>
+                Welcome to my personal webpage.
+                This is a space for sharing mathematical notes,
+                writings and other interests.
+            </p>
         </section>
 
-        <section class="subject-section">
-            <h2>1. Approximation Theory</h2>
+        <!-- Writing -->
+        <section id="writing" class="content-section">
+            <h2>Writing</h2>
 
-            <div class="note-list">
-                <a class="note-item" href="contents/bernstein-polynomials.html">
-                    <span class="note-number" aria-hidden="true">01</span>
-                    <span class="note-info">
-                        <strong>Bernstein Polynomials</strong>
-                        <small>Definition and Bernstein Approximation Theorem</small>
-                    </span>
-                    <span class="arrow" aria-hidden="true">→</span>
-                </a>
+            <section class="subject-section">
+                <h2>1. Approximation Theory</h2>
 
-                <a class="note-item" href="contents/bezier-curves.html">
-                    <span class="note-number" aria-hidden="true">02</span>
-                    <span class="note-info">
-                        <strong>Bézier Curves</strong>
-                        <small>Definition and important properties</small>
-                    </span>
-                    <span class="arrow" aria-hidden="true">→</span>
-                </a>
-            </div>
+                <div class="note-list">
+
+                    <a class="note-item"
+                       href="contents/bernstein-polynomials.html">
+                        <span class="note-number">01</span>
+                        <span class="note-info">
+                            <strong>Bernstein Polynomials</strong>
+                            <small>Definition and Bernstein Approximation Theorem</small>
+                        </span>
+                        <span class="arrow">→</span>
+                    </a>
+
+                    <a class="note-item"
+                       href="contents/bezier-curves.html">
+                        <span class="note-number">02</span>
+                        <span class="note-info">
+                            <strong>Bézier Curves</strong>
+                            <small>Definition and important properties</small>
+                        </span>
+                        <span class="arrow">→</span>
+                    </a>
+
+                </div>
+            </section>
         </section>
+
+        <!-- Others -->
+        <section id="others" class="content-section">
+            <h2>Others</h2>
+            <p>More content will be added here.</p>
+        </section>
+
     </main>
 
-    <footer class="site-footer">
-        <p>Mathematical Notes Library</p>
-        <p>Definitions · Theorems · Mathematical Notes</p>
-    </footer>
+</div>
+
+<footer class="site-footer">
+    <p>Personal Profile</p>
+</footer>
+
+<script>
+function showSection(sectionId, button) {
+    document.querySelectorAll('.content-section').forEach(section => {
+        section.classList.remove('active');
+    });
+
+    document.getElementById(sectionId).classList.add('active');
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    button.classList.add('active');
+}
+</script>
+
 </body>
 </html>
