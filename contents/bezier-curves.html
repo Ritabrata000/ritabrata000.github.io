@@ -4,29 +4,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bézier Curves | Mathematical Notes</title>
+    <title>Approximation Theory | Mathematical Notes</title>
+
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
     <script defer src="../math.js"></script>
 </head>
 
 <body>
+
 <header class="site-header">
-    <h1>Bézier Curves</h1>
-    <p>Approximation Theory</p>
+    <h1>Approximation Theory</h1>
+    <p>Bernstein Polynomials and Bézier Curves</p>
 </header>
 
 <main class="container">
-    <a class="back-link" href="../index.html">← Back to Mathematical Notes</a>
+
+    <a class="back-link" href="../index.html">
+        ← Back to Mathematical Notes
+    </a>
 
     <article class="note-content">
-        <h2>1. Bézier Curves</h2>
+
+        <!-- Bernstein Polynomials -->
+
+        <h2>1. Bernstein Polynomials</h2>
 
         <section class="definition-box">
             <h3>Definition</h3>
+
+            <p>For \(f\in C[0,1]\), the Bernstein polynomial of degree \(n\) is defined by</p>
+
+            \[
+            B_n(f;x)=\sum_{k=0}^{n}
+            f\left(\frac{k}{n}\right)
+            \binom{n}{k}x^k(1-x)^{n-k}.
+            \]
+
+            <p>The Bernstein basis polynomials are</p>
+
+            \[
+            b_{k,n}(x)=\binom{n}{k}x^k(1-x)^{n-k}.
+            \]
+        </section>
+
+        <section class="theorem-box">
+            <h3>Bernstein Approximation Theorem</h3>
+
+            <p>If \(f\in C[0,1]\), then</p>
+
+            \[
+            \boxed{
+            \lim_{n\to\infty}
+            \|B_n(f)-f\|_\infty=0.
+            }
+            \]
+
+            <p>Thus, Bernstein polynomials converge uniformly to \(f\) on \([0,1]\).</p>
+        </section>
+
+        <hr>
+
+        <!-- Bezier Curves -->
+
+        <h2>2. Bézier Curves</h2>
+
+        <section class="definition-box">
+            <h3>Definition</h3>
+
             <p>Given control points \(P_0,P_1,\ldots,P_n\in\mathbb{R}^d\), the Bézier curve is defined by</p>
+
             \[
             B(t)=\sum_{k=0}^{n}b_{k,n}(t)P_k
             =\sum_{k=0}^{n}\binom{n}{k}
@@ -35,11 +89,13 @@
             \]
         </section>
 
-        <h2>2. Important Properties</h2>
+        <h2>3. Important Properties</h2>
 
         <section class="property-box">
             <h3>Endpoint Interpolation</h3>
+
             <p>The Bézier curve passes through its first and last control points:</p>
+
             \[
             B(0)=P_0,\qquad B(1)=P_n.
             \]
@@ -47,8 +103,10 @@
 
         <section class="property-box">
             <h3>Convex Hull Property</h3>
+
             <p>Since \(b_{k,n}(t)\geq0\) and
             \(\sum_{k=0}^{n}b_{k,n}(t)=1\), the Bézier curve is a convex combination of its control points. Hence,</p>
+
             \[
             \boxed{
             B(t)\in\operatorname{Conv}
@@ -56,14 +114,19 @@
             }
             \]
         </section>
+
     </article>
 
-    <a class="back-link" href="../index.html">← Back to Mathematical Notes</a>
+    <a class="back-link" href="../index.html">
+        ← Back to Mathematical Notes
+    </a>
+
 </main>
 
 <footer class="site-footer">
     <p>Mathematical Notes Library</p>
     <p>Definitions · Theorems · Mathematical Notes</p>
 </footer>
+
 </body>
 </html>
