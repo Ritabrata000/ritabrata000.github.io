@@ -25,35 +25,39 @@
 
         <h2>1. Bernstein Polynomials</h2>
 
-        <h3>Definition</h3>
-        For \(f\in C[0,1]\), the Bernstein polynomial of degree \(n\) is defined by
-        \[
-        B_n(f;x)=\sum_{k=0}^{n}f\left(\frac{k}{n}\right)
-        \binom{n}{k}x^k(1-x)^{n-k}.
-        \]
-        The Bernstein basis polynomials are
-        \[
-        b_{k,n}(x)=\binom{n}{k}x^k(1-x)^{n-k}.
-        \]
+        <section class="definition-box">
+            <h3>Definition</h3>
+            <p>For \(f\in C[0,1]\), the Bernstein polynomial of degree \(n\) is defined by</p>
+            \[
+            B_n(f;x)=\sum_{k=0}^{n}f\left(\frac{k}{n}\right)
+            \binom{n}{k}x^k(1-x)^{n-k}.
+            \]
+            <p>The Bernstein basis polynomials are</p>
+            \[
+            b_{k,n}(x)=\binom{n}{k}x^k(1-x)^{n-k}.
+            \]
+        </section>
 
         <h3>Bernstein Approximation Theorem</h3>
-        If \(f\in C[0,1]\), then
+        <p>If \(f\in C[0,1]\), then
         \[
         \boxed{\lim_{n\to\infty}\|B_n(f)-f\|_\infty=0.}
         \]
-        Thus, Bernstein polynomials converge uniformly to \(f\) on \([0,1]\).
+        Thus, Bernstein polynomials converge uniformly to \(f\) on \([0,1]\).</p>
 
         <hr>
 
         <h2>2. Bézier Curves</h2>
 
-        <h3>Definition</h3>
-        Given control points \(P_0,P_1,\ldots,P_n\in\mathbb{R}^d\), the Bézier curve is defined by
-        \[
-        B(t)=\sum_{k=0}^{n}b_{k,n}(t)P_k
-        =\sum_{k=0}^{n}\binom{n}{k}(1-t)^{n-k}t^kP_k,
-        \quad 0\leq t\leq1.
-        \]
+        <section class="definition-box">
+            <h3>Definition</h3>
+            <p>Given control points \(P_0,P_1,\ldots,P_n\in\mathbb{R}^d\), the Bézier curve is defined by</p>
+            \[
+            B(t)=\sum_{k=0}^{n}b_{k,n}(t)P_k
+            =\sum_{k=0}^{n}\binom{n}{k}(1-t)^{n-k}t^kP_k,
+            \quad 0\leq t\leq1.
+            \]
+        </section>
 
         <h3>Important Properties</h3>
 
