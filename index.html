@@ -2,294 +2,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Bernstein Polynomials and Bezier Curves</title>
-
-<!-- KaTeX for mathematical equations -->
-<link rel="stylesheet"
-href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-
-<script defer
-src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-
-<script defer
-src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-<style>
-body {
-    font-family: Georgia, serif;
-    background: #f4f6fa;
-    color: #263238;
-    margin: 0;
-    line-height: 1.8;
-}
-
-header {
-    background: #17365d;
-    color: white;
-    text-align: center;
-    padding: 40px 15px;
-}
-
-header h1 {
-    margin-bottom: 5px;
-}
-
-nav {
-    background: #244b75;
-    text-align: center;
-    padding: 12px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 0 12px;
-}
-
-main {
-    max-width: 900px;
-    margin: 30px auto;
-    padding: 25px;
-    background: white;
-    border-radius: 10px;
-}
-
-h2 {
-    color: #17365d;
-    border-bottom: 2px solid #dce5f0;
-    padding-bottom: 7px;
-}
-
-.equation {
-    background: #f0f4fa;
-    padding: 15px;
-    border-left: 4px solid #3674ad;
-    margin: 20px 0;
-    overflow-x: auto;
-}
-
-.note {
-    background: #fff8e7;
-    padding: 15px;
-    border-left: 4px solid #d9a441;
-}
-
-footer {
-    text-align: center;
-    background: #17365d;
-    color: white;
-    padding: 20px;
-}
-</style>
+    <title>Mathematical Notes Library</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header>
-    <h1>Mathematical Notes</h1>
-    <p>Approximation Theory and Applications</p>
+<header class="site-header">
+    <h1>Mathematical Notes Library</h1>
+    <p>Definitions, Theorems, Proofs and Applications</p>
 </header>
 
-<nav>
-    <a href="#bernstein">Bernstein Polynomials</a>
-    <a href="#bezier">Bezier Curves</a>
-    <a href="#convex">Convex Hull</a>
-</nav>
+<main class="container">
 
-<main>
+    <section class="intro">
+        <h2>Welcome to My Mathematics Notes</h2>
+        <p>
+            This website contains organized mathematical notes
+            covering various topics in Pure and Applied Mathematics.
+            Each topic includes definitions, important results,
+            proofs and examples.
+        </p>
+    </section>
 
-<h2>1. Introduction</h2>
+    <!-- Approximation Theory -->
+    <section class="subject-section">
+        <h2>1. Approximation Theory</h2>
 
-<p>
-Bernstein polynomials are an important family of polynomials
-in approximation theory. They provide a constructive proof
-of the Weierstrass Approximation Theorem.
-They also form the mathematical foundation of Bezier curves,
-which are widely used in computer graphics and geometric design.
-</p>
+        <div class="note-list">
 
-<h2 id="bernstein">2. Bernstein Polynomials</h2>
+            <a class="note-item"
+               href="notes/bernstein-polynomials.html">
+                <span class="note-number">01</span>
+                <span class="note-info">
+                    <strong>Bernstein Polynomials</strong>
+                    <small>Definition, properties and approximation theorem</small>
+                </span>
+                <span class="arrow">→</span>
+            </a>
 
-<p>
-The Bernstein polynomial of degree n corresponding to
-a continuous function f on [0,1] is defined by
-</p>
+            <a class="note-item"
+               href="notes/bezier-curves.html">
+                <span class="note-number">02</span>
+                <span class="note-info">
+                    <strong>Bézier Curves</strong>
+                    <small>Construction, properties and convex hull property</small>
+                </span>
+                <span class="arrow">→</span>
+            </a>
 
-<div class="equation">
-$$
-B_n(f;x)=\sum_{k=0}^{n}
-f\left(\frac{k}{n}\right)
-\binom{n}{k}x^k(1-x)^{n-k}.
-$$
-</div>
+            <a class="note-item"
+               href="notes/weierstrass-theorem.html">
+                <span class="note-number">03</span>
+                <span class="note-info">
+                    <strong>Weierstrass Approximation Theorem</strong>
+                    <small>Statement, proof and applications</small>
+                </span>
+                <span class="arrow">→</span>
+            </a>
 
-<p>
-The Bernstein basis polynomials are
-</p>
+        </div>
+    </section>
 
-<div class="equation">
-$$
-b_{k,n}(x)=\binom{n}{k}x^k(1-x)^{n-k}.
-$$
-</div>
+    <!-- Functional Analysis -->
+    <section class="subject-section">
+        <h2>2. Functional Analysis</h2>
 
-<h3>Important Properties</h3>
+        <div class="note-list">
 
-<ol>
-<li>Positivity: \(b_{k,n}(x)\geq 0\).</li>
-<li>Partition of unity:
-$$
-\sum_{k=0}^{n}b_{k,n}(x)=1.
-$$
-</li>
-<li>Endpoint preservation:
-$$
-B_n(f;0)=f(0),\quad B_n(f;1)=f(1).
-$$
-</li>
-<li>Uniform convergence:
-$$
-\lim_{n\to\infty}B_n(f;x)=f(x).
-$$
-uniformly on [0,1], for continuous f.
-</li>
-</ol>
+            <a class="note-item" href="#">
+                <span class="note-number">04</span>
+                <span class="note-info">
+                    <strong>Hilbert Spaces</strong>
+                    <small>Inner products, completeness and examples</small>
+                </span>
+                <span class="arrow">→</span>
+            </a>
 
-<div class="note">
-<strong>Remark:</strong>
-Bernstein polynomials are especially important because
-they provide a constructive approach to polynomial approximation.
-</div>
+            <a class="note-item" href="#">
+                <span class="note-number">05</span>
+                <span class="note-info">
+                    <strong>Orthogonal Projections</strong>
+                    <small>Projection theorem and applications</small>
+                </span>
+                <span class="arrow">→</span>
+            </a>
 
-<h2 id="bezier">3. Bezier Curves</h2>
+        </div>
+    </section>
 
-<p>
-A Bezier curve is a parametric curve constructed using
-a finite collection of control points. It uses Bernstein
-basis polynomials as its blending functions.
-</p>
+    <!-- Real Analysis -->
+    <section class="subject-section">
+        <h2>3. Real Analysis</h2>
 
-<p>
-For control points \(P_0,P_1,\ldots,P_n\), the Bezier
-curve is defined by
-</p>
+        <div class="note-list">
 
-<div class="equation">
-$$
-B(t)=\sum_{k=0}^{n}
-\binom{n}{k}(1-t)^{n-k}t^kP_k,
-\quad 0\leq t\leq 1.
-$$
-</div>
+            <a class="note-item" href="#">
+                <span class="note-number">06</span>
+                <span class="note-info">
+                    <strong>Sequences and Series</strong>
+                    <small>Convergence and important results</small>
+                </span>
+                <span class="arrow">→</span>
+            </a>
 
-<h3>Important Properties</h3>
-
-<ol>
-<li>The curve passes through the first and last control points.</li>
-<li>The curve lies inside the convex hull of its control points.</li>
-<li>The curve is invariant under affine transformations.</li>
-<li>The tangent at the initial point is
-$$
-B'(0)=n(P_1-P_0).
-$$
-</li>
-<li>The tangent at the terminal point is
-$$
-B'(1)=n(P_n-P_{n-1}).
-$$
-</li>
-</ol>
-
-<h2 id="convex">4. Convex Hull Property</h2>
-
-<p>
-The convex hull property is one of the most interesting
-properties of Bezier curves.
-</p>
-
-<p>
-Since the Bernstein basis functions satisfy
-</p>
-
-<div class="equation">
-$$
-b_{k,n}(t)\geq 0
-$$
-
-$$
-\sum_{k=0}^{n}b_{k,n}(t)=1,
-$$
-</div>
-
-<p>
-we can write
-</p>
-
-<div class="equation">
-$$
-B(t)=\sum_{k=0}^{n}b_{k,n}(t)P_k.
-$$
-</div>
-
-<p>
-Thus, the Bezier curve is a convex combination of its
-control points. By the definition of convex hull,
-</p>
-
-<div class="equation">
-$$
-\boxed{
-B(t)\in\operatorname{Conv}
-\{P_0,P_1,\ldots,P_n\}.
-}
-$$
-</div>
-
-<p>
-Therefore, the entire Bezier curve lies inside the
-convex hull of its control points.
-</p>
-
-<h2>5. Applications</h2>
-
-<ul>
-<li>Computer graphics and animation.</li>
-<li>Font design and typography.</li>
-<li>Computer-aided geometric design.</li>
-<li>Numerical approximation.</li>
-<li>Geometric modelling.</li>
-</ul>
-
-<h2>6. Conclusion</h2>
-
-<p>
-Bernstein polynomials connect approximation theory with
-geometric design. Their positivity and partition of unity
-properties make Bezier curves mathematically elegant
-and geometrically useful.
-</p>
+        </div>
+    </section>
 
 </main>
 
 <footer>
-    <p>Mathematical Notes | Approximation Theory</p>
+    <p>Mathematical Notes Library</p>
+    <p>Learning Mathematics, One Theorem at a Time.</p>
 </footer>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    renderMathInElement(document.body, {
-        delimiters: [
-            {left: "$$", right: "$$", display: true},
-            {left: "\\(", right: "\\)", display: false},
-            {left: "\\[", right: "\\]", display: true}
-        ],
-        throwOnError: false
-    });
-});
-</script>
 
 </body>
 </html>
