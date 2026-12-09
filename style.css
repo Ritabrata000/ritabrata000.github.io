@@ -18,6 +18,12 @@
     --muted: #64756f;
     --surface: #ffffff;
     --line: #e2ebe5;
+
+    /* Yellow Header and Footer */
+    --gold: #e6cf8c;
+    --gold-dark: #c3a85e;
+    --gold-text: #514322;
+    --gold-muted: #75643e;
 }
 
 html {
@@ -43,17 +49,17 @@ body {
 
 
 /* ==============================
-   HEADER
+   HEADER - SOFT YELLOW
 ============================== */
 
-/* .site-header {
+.site-header {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #183b35, #326b4d);
-    color: #fff;
+    background: linear-gradient(135deg, #e8d49b, #f5e8c2);
+    color: var(--gold-text);
     text-align: center;
-    padding: 56px 18px 62px;
-    box-shadow: 0 8px 24px rgba(24, 59, 53, 0.16);
+    padding: 28px 18px 32px;
+    box-shadow: 0 4px 14px rgba(140, 110, 45, 0.10);
 }
 
 .site-header::after {
@@ -63,11 +69,11 @@ body {
     height: 280px;
     right: max(-100px, calc((100% - 1100px) / 2));
     top: -190px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(110, 85, 35, 0.13);
     border-radius: 50%;
     box-shadow:
-        0 0 0 28px rgba(255, 255, 255, 0.035),
-        0 0 0 58px rgba(255, 255, 255, 0.025);
+        0 0 0 28px rgba(110, 85, 35, 0.035),
+        0 0 0 58px rgba(110, 85, 35, 0.025);
     pointer-events: none;
 }
 
@@ -75,34 +81,7 @@ body {
     position: relative;
     z-index: 1;
     margin: 0;
-    font-size: clamp(28px, 4vw, 38px);
-    line-height: 1.25;
-}
-
-.site-header p {
-    position: relative;
-    z-index: 1;
-    margin: 12px 0 0;
-    color: #dcebe0;
-    font-size: 1.05rem;
-}
- */
-
-/* Top Header */
-.site-header {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(135deg, #526f68, #78958a);
-    color: #ffffff;
-    text-align: center;
-    padding: 28px 18px 32px;
-    box-shadow: 0 4px 14px rgba(50, 80, 70, 0.10);
-}
-
-.site-header h1 {
-    position: relative;
-    z-index: 1;
-    margin: 0;
+    color: var(--gold-text);
     font-size: clamp(25px, 4vw, 34px);
     line-height: 1.25;
 }
@@ -111,23 +90,10 @@ body {
     position: relative;
     z-index: 1;
     margin: 6px 0 0;
-    color: #edf4f0;
+    color: var(--gold-muted);
     font-size: 0.95rem;
 }
 
-/* Bottom Footer */
-.site-footer {
-    margin-top: auto;
-    padding: 14px 20px;
-    background: #526f68;
-    color: #edf4f0;
-    text-align: center;
-}
-
-.site-footer p {
-    margin: 2px;
-    font-size: 0.9rem;
-}
 
 /* ==============================
    GENERAL CONTAINER
@@ -189,7 +155,7 @@ h2 {
 }
 
 
-/* BEAUTIFUL NAVIGATION BUTTONS */
+/* NAVIGATION BUTTONS */
 
 .nav-item {
     display: flex;
@@ -481,20 +447,24 @@ h2 {
 
 
 /* ==============================
-   FOOTER
+   FOOTER - SOFT YELLOW
 ============================== */
 
-/* .site-footer {
+.site-footer {
     margin-top: auto;
-    padding: 24px;
-    background: #183b35;
-    color: #e5f0e8;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #e8d49b, #f5e8c2);
+    color: var(--gold-text);
     text-align: center;
+    border-top: 1px solid #e1cf9e;
+    box-shadow: 0 -3px 12px rgba(140, 110, 45, 0.06);
 }
 
 .site-footer p {
-    margin: 4px;
-} */
+    margin: 2px;
+    font-size: 0.9rem;
+    color: var(--gold-text);
+}
 
 
 /* ==============================
@@ -504,10 +474,8 @@ h2 {
 @media (max-width: 600px) {
 
     .site-header {
-        padding: 42px 18px 46px;
+        padding: 24px 18px 27px;
     }
-
-    /* General pages */
 
     .container {
         margin: 26px auto;
@@ -521,16 +489,12 @@ h2 {
         border-radius: 13px;
     }
 
-    /* Profile layout */
-
     .profile-layout {
         flex-direction: column;
         margin: 28px auto;
         padding: 0 14px;
         gap: 20px;
     }
-
-    /* Sidebar buttons */
 
     .sidebar {
         width: 100%;
@@ -550,15 +514,11 @@ h2 {
         display: none;
     }
 
-    /* About section */
-
     .about-content {
         width: 100%;
         min-height: 220px;
         padding: 23px 19px;
     }
-
-    /* Notes list */
 
     .note-item {
         gap: 11px;
@@ -570,8 +530,6 @@ h2 {
         width: 36px;
         height: 36px;
     }
-
-    /* Mathematical boxes */
 
     .definition-box,
     .theorem-box,
