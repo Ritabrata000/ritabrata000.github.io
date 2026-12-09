@@ -1,4 +1,8 @@
 
+/* ==============================
+   GLOBAL SETTINGS
+============================== */
+
 * {
     box-sizing: border-box;
 }
@@ -27,10 +31,20 @@ body {
     display: flex;
     flex-direction: column;
     font-family: Georgia, "Times New Roman", serif;
-    background: linear-gradient(180deg, #f1f7f2 0, #f7f9f7 360px, #f7f9f7 100%);
+    background: linear-gradient(
+        180deg,
+        #f1f7f2 0,
+        #f7f9f7 360px,
+        #f7f9f7 100%
+    );
     color: var(--text);
     line-height: 1.75;
 }
+
+
+/* ==============================
+   HEADER
+============================== */
 
 .site-header {
     position: relative;
@@ -51,8 +65,9 @@ body {
     top: -190px;
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 50%;
-    box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.035),
-                0 0 0 58px rgba(255, 255, 255, 0.025);
+    box-shadow:
+        0 0 0 28px rgba(255, 255, 255, 0.035),
+        0 0 0 58px rgba(255, 255, 255, 0.025);
     pointer-events: none;
 }
 
@@ -71,6 +86,11 @@ body {
     color: #dcebe0;
     font-size: 1.05rem;
 }
+
+
+/* ==============================
+   GENERAL CONTAINER
+============================== */
 
 .container {
     width: min(940px, 100%);
@@ -101,6 +121,133 @@ h2 {
     border-bottom: 2px solid var(--line);
 }
 
+
+/* ==============================
+   PERSONAL PROFILE HOMEPAGE
+============================== */
+
+.profile-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    width: min(1050px, 100%);
+    margin: 55px auto;
+    padding: 0 22px;
+    flex: 1;
+}
+
+
+/* LEFT SIDEBAR */
+
+.sidebar {
+    width: 205px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+/* BEAUTIFUL NAVIGATION BUTTONS */
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 16px 15px;
+    border: 1px solid #dce9df;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #ffffff, #f3f8f4);
+    color: #38584a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 13px rgba(30, 66, 49, 0.06);
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.nav-item:hover {
+    transform: translateX(5px);
+    background: linear-gradient(135deg, #edf7ef, #e3f1e6);
+    border-color: #a9cdb0;
+    box-shadow: 0 7px 18px rgba(50, 107, 77, 0.11);
+}
+
+.nav-item:focus-visible {
+    outline: 3px solid #8dc49a;
+    outline-offset: 4px;
+}
+
+
+/* NAVIGATION ICONS */
+
+.nav-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #e5f1e7;
+    color: #4d8b68;
+    font-size: 19px;
+}
+
+
+/* NAVIGATION ARROW */
+
+.nav-arrow {
+    margin-left: auto;
+    color: #72977c;
+    font-size: 20px;
+    transition: transform 0.2s ease;
+}
+
+.nav-item:hover .nav-arrow {
+    transform: translateX(4px);
+}
+
+
+/* RIGHT ABOUT ME CONTENT */
+
+.about-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 280px;
+    padding: 34px;
+    background: #ffffff;
+    border: 1px solid rgba(185, 216, 191, 0.65);
+    border-radius: 16px;
+    box-shadow: 0 8px 26px rgba(30, 66, 49, 0.07);
+}
+
+.about-content h2 {
+    margin-top: 0;
+    color: var(--navy);
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--line);
+}
+
+.about-line {
+    width: 55px;
+    height: 3px;
+    margin: 18px 0;
+    border-radius: 5px;
+    background: #83b68d;
+}
+
+
+/* ==============================
+   MATHEMATICAL NOTES LIST
+============================== */
+
 .note-list {
     display: grid;
     gap: 13px;
@@ -116,8 +263,11 @@ h2 {
     background: #fcfefc;
     color: var(--text);
     text-decoration: none;
-    transition: background-color 0.2s ease, border-color 0.2s ease,
-                transform 0.2s ease, box-shadow 0.2s ease;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .note-item:hover {
@@ -127,8 +277,7 @@ h2 {
     box-shadow: 0 6px 16px rgba(50, 107, 77, 0.1);
 }
 
-.note-item:focus-visible,
-.back-link:focus-visible {
+.note-item:focus-visible {
     outline: 3px solid #8dc49a;
     outline-offset: 4px;
 }
@@ -170,13 +319,19 @@ h2 {
     transform: translateX(4px);
 }
 
-/* Content headings */
+
+/* ==============================
+   MATHEMATICAL NOTE CONTENT
+============================== */
+
 .note-content h3 {
     margin-top: 24px;
     color: var(--green-dark);
 }
 
-/* Definition Box - Light Green */
+
+/* DEFINITION BOX - LIGHT GREEN */
+
 .definition-box {
     margin: 20px 0 26px;
     padding: 20px 22px;
@@ -192,7 +347,9 @@ h2 {
     color: #326b4d;
 }
 
-/* Theorem Box - Light Blue */
+
+/* THEOREM BOX - LIGHT BLUE */
+
 .theorem-box {
     margin: 20px 0 26px;
     padding: 20px 22px;
@@ -208,7 +365,9 @@ h2 {
     color: #355b8b;
 }
 
-/* Property Box - Light Pink */
+
+/* PROPERTY BOX - LIGHT PINK */
+
 .property-box {
     margin: 18px 0;
     padding: 18px 22px;
@@ -224,13 +383,20 @@ h2 {
     color: #a65373;
 }
 
+
+/* BOX PARAGRAPH SPACING */
+
 .definition-box p:last-child,
 .theorem-box p:last-child,
 .property-box p:last-child {
     margin-bottom: 0;
 }
 
-/* KaTeX equation rendering */
+
+/* ==============================
+   KATEX MATHEMATICAL EQUATIONS
+============================== */
+
 .note-content .katex-display {
     max-width: 100%;
     margin: 0.8em 0;
@@ -243,7 +409,11 @@ h2 {
     white-space: nowrap;
 }
 
-/* Navigation */
+
+/* ==============================
+   PAGE NAVIGATION
+============================== */
+
 .back-link {
     display: inline-block;
     margin-bottom: 20px;
@@ -257,13 +427,22 @@ h2 {
     text-decoration: underline;
 }
 
+.back-link:focus-visible {
+    outline: 3px solid #8dc49a;
+    outline-offset: 4px;
+}
+
 .note-content hr {
     margin: 34px 0;
     border: 0;
     border-top: 1px solid var(--line);
 }
 
-/* Footer */
+
+/* ==============================
+   FOOTER
+============================== */
+
 .site-footer {
     margin-top: auto;
     padding: 24px;
@@ -276,11 +455,18 @@ h2 {
     margin: 4px;
 }
 
-/* Mobile layout */
+
+/* ==============================
+   TABLET AND MOBILE RESPONSIVE
+============================== */
+
 @media (max-width: 600px) {
+
     .site-header {
         padding: 42px 18px 46px;
     }
+
+    /* General pages */
 
     .container {
         margin: 26px auto;
@@ -294,6 +480,45 @@ h2 {
         border-radius: 13px;
     }
 
+    /* Profile layout */
+
+    .profile-layout {
+        flex-direction: column;
+        margin: 28px auto;
+        padding: 0 14px;
+        gap: 20px;
+    }
+
+    /* Sidebar buttons */
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        gap: 12px;
+    }
+
+    .nav-item {
+        flex: 1;
+        justify-content: center;
+        padding: 12px 8px;
+        gap: 8px;
+        font-size: 15px;
+    }
+
+    .nav-arrow {
+        display: none;
+    }
+
+    /* About section */
+
+    .about-content {
+        width: 100%;
+        min-height: 220px;
+        padding: 23px 19px;
+    }
+
+    /* Notes list */
+
     .note-item {
         gap: 11px;
         padding: 14px 12px;
@@ -305,6 +530,8 @@ h2 {
         height: 36px;
     }
 
+    /* Mathematical boxes */
+
     .definition-box,
     .theorem-box,
     .property-box {
@@ -312,7 +539,13 @@ h2 {
     }
 }
 
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -320,119 +553,3 @@ h2 {
         transition-duration: 0.01ms !important;
     }
 }
-
-
-
-
-/* Personal Profile Layout */
-.profile-layout {
-    display: flex;
-    width: min(1100px, 100%);
-    margin: 42px auto;
-    padding: 0 22px;
-    gap: 28px;
-    flex: 1;
-    align-items: flex-start;
-}
-
-/* Left Sidebar */
-.sidebar {
-    width: 190px;
-    flex-shrink: 0;
-    padding: 22px 16px;
-    background: white;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    box-shadow: 0 5px 18px rgba(30, 66, 49, 0.06);
-}
-
-.sidebar h2 {
-    font-size: 19px;
-    margin: 0 0 16px;
-}
-
-.nav-item {
-    display: block;
-    width: 100%;
-    padding: 12px 14px;
-    margin-bottom: 8px;
-    border: none;
-    border-radius: 9px;
-    background: transparent;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 16px;
-    text-align: left;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.nav-item:hover,
-.nav-item.active {
-    background: var(--green-soft);
-    color: var(--green-dark);
-}
-
-/* Main Content */
-.main-content {
-    flex: 1;
-    min-width: 0;
-}
-
-.content-section {
-    display: none;
-    padding: clamp(22px, 4vw, 34px);
-    background: white;
-    border: 1px solid rgba(185, 216, 191, 0.65);
-    border-radius: 16px;
-    box-shadow: 0 8px 26px rgba(30, 66, 49, 0.07);
-}
-
-.content-section.active {
-    display: block;
-}
-
-.content-section > h2 {
-    margin-top: 0;
-    padding-bottom: 12px;
-    border-bottom: 2px solid var(--line);
-}
-
-.content-section .subject-section {
-    padding: 0;
-    margin: 20px 0 0;
-    border: none;
-    box-shadow: none;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .profile-layout {
-        flex-direction: column;
-        margin: 24px auto;
-        padding: 0 14px;
-        gap: 16px;
-    }
-
-    .sidebar {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 12px;
-    }
-
-    .sidebar h2 {
-        display: none;
-    }
-
-    .nav-item {
-        margin: 0;
-        text-align: center;
-    }
-
-    .main-content {
-        width: 100%;
-    }
-}
-
