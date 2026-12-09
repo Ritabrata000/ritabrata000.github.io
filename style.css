@@ -46,7 +46,7 @@ body {
    HEADER
 ============================== */
 
-.site-header {
+/* .site-header {
     position: relative;
     overflow: hidden;
     background: linear-gradient(135deg, #183b35, #326b4d);
@@ -86,7 +86,48 @@ body {
     color: #dcebe0;
     font-size: 1.05rem;
 }
+ */
 
+/* Top Header */
+.site-header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #526f68, #78958a);
+    color: #ffffff;
+    text-align: center;
+    padding: 28px 18px 32px;
+    box-shadow: 0 4px 14px rgba(50, 80, 70, 0.10);
+}
+
+.site-header h1 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: clamp(25px, 4vw, 34px);
+    line-height: 1.25;
+}
+
+.site-header p {
+    position: relative;
+    z-index: 1;
+    margin: 6px 0 0;
+    color: #edf4f0;
+    font-size: 0.95rem;
+}
+
+/* Bottom Footer */
+.site-footer {
+    margin-top: auto;
+    padding: 14px 20px;
+    background: #526f68;
+    color: #edf4f0;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 2px;
+    font-size: 0.9rem;
+}
 
 /* ==============================
    GENERAL CONTAINER
@@ -443,7 +484,7 @@ h2 {
    FOOTER
 ============================== */
 
-.site-footer {
+/* .site-footer {
     margin-top: auto;
     padding: 24px;
     background: #183b35;
@@ -453,7 +494,7 @@ h2 {
 
 .site-footer p {
     margin: 4px;
-}
+} */
 
 
 /* ==============================
