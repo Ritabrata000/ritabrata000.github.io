@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bernstein Polynomials | Mathematical Notes</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+    <script defer src="../math.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <h1>Bernstein Polynomials</h1>
+    <p>Approximation Theory</p>
+</header>
+
+<main class="container">
+
+    <a class="back-link" href="../index.html">
+        ← Back to Mathematical Notes
+    </a>
+
+    <article class="note-content">
+
+        <h2>1. Introduction</h2>
+
+        <p>
+            Bernstein polynomials are an important family
+            of polynomials in approximation theory.
+            They provide a constructive proof of the
+            Weierstrass Approximation Theorem.
+        </p>
+
+        <h2>2. Definition</h2>
+
+        <p>
+            Let f be a continuous function on [0,1].
+            The Bernstein polynomial of degree n is defined by
+        </p>
+
+        <div class="equation">
+        $$
+        B_n(f;x)=\sum_{k=0}^{n}
+        f\left(\frac{k}{n}\right)
+        \binom{n}{k}x^k(1-x)^{n-k}.
+        $$
+        </div>
+
+        <h2>3. Bernstein Basis Functions</h2>
+
+        <p>The Bernstein basis functions are</p>
+
+        <div class="equation">
+        $$
+        b_{k,n}(x)=
+        \binom{n}{k}x^k(1-x)^{n-k}.
+        $$
+        </div>
+
+        <h2>4. Important Properties</h2>
+
+        <h3>4.1 Positivity</h3>
+
+        For x in [0,1],
+
+        $$
+        b_{k,n}(x)\geq 0.
+        $$
+
+        <h3>4.2 Partition of Unity</h3>
+
+        $$
+        \sum_{k=0}^{n}b_{k,n}(x)=1.
+        $$
+
+        <h3>4.3 Endpoint Property</h3>
+
+        $$
+        B_n(f;0)=f(0),\qquad B_n(f;1)=f(1).
+        $$
+
+        <h3>4.4 Uniform Convergence</h3>
+
+        If f is continuous on [0,1], then
+
+        $$
+        \lim_{n\to\infty}
+        \|B_n(f)-f\|_\infty=0.
+        $$
+
+        <h2>5. Applications</h2>
+
+        <ul>
+            <li>Polynomial approximation.</li>
+            <li>Proof of the Weierstrass theorem.</li>
+            <li>Construction of Bezier curves.</li>
+            <li>Computer graphics.</li>
+        </ul>
+
+        <h2>6. Conclusion</h2>
+
+        <p>
+            Bernstein polynomials connect approximation
+            theory with computational mathematics and
+            geometric design.
+        </p>
+
+    </article>
+
+    <a class="back-link" href="../index.html">
+        ← Back to Mathematical Notes
+    </a>
+
+</main>
+
+<footer>
+    <p>Mathematical Notes Library</p>
+</footer>
+
+</body>
+</html>
