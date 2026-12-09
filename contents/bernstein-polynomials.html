@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,67 +11,52 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
     <script defer src="../math.js"></script>
 </head>
+
 <body>
-    <header class="site-header">
-        <h1>Bernstein Polynomials</h1>
-        <p>Approximation Theory</p>
-    </header>
+<header class="site-header">
+    <h1>Bernstein Polynomials</h1>
+    <p>Approximation Theory</p>
+</header>
 
-    <main class="container">
-        <a class="back-link" href="../index.html">← Back to Mathematical Notes</a>
-        <article class="note-content">
-            <section class="definition-box" aria-labelledby="definition-title">
-                <h2 id="definition-title">1. Definition</h2>
-                <p>Let \(f\in C[0,1]\). The Bernstein polynomial of degree \(n\) is</p>
-                \[
-                B_n(f;x)=\sum_{k=0}^{n}f\left(\frac{k}{n}\right)
-                \binom{n}{k}x^k(1-x)^{n-k}.
-                \]
-                <p>The Bernstein basis polynomials are</p>
-                \[
-                b_{k,n}(x)=\binom{n}{k}x^k(1-x)^{n-k}.
-                \]
-            </section>
+<main class="container">
+    <a class="back-link" href="../index.html">← Back to Mathematical Notes</a>
 
-            <h2>2. Important Properties</h2>
-            <section class="property-box">
-                <h3>Positivity</h3>
-                <p>The Bernstein basis polynomials are non-negative for every \(x\in[0,1]\):</p>
-                \[
-                b_{k,n}(x)\geq 0,\quad x\in[0,1].
-                \]
-            </section>
+    <article class="note-content">
+        <h2>1. Bernstein Polynomials</h2>
 
-            <section class="property-box">
-                <h3>Partition of Unity</h3>
-                <p>The basis polynomials sum to one:</p>
-                \[
-                \sum_{k=0}^{n}b_{k,n}(x)=1.
-                \]
-            </section>
+        <section class="definition-box">
+            <h3>Definition</h3>
+            <p>For \(f\in C[0,1]\), the Bernstein polynomial of degree \(n\) is defined by</p>
+            \[
+            B_n(f;x)=\sum_{k=0}^{n}
+            f\left(\frac{k}{n}\right)
+            \binom{n}{k}x^k(1-x)^{n-k}.
+            \]
 
-            <section class="property-box">
-                <h3>Endpoint Property</h3>
-                <p>At the endpoints, the Bernstein polynomial agrees with the function:</p>
-                \[
-                B_n(f;0)=f(0),\qquad B_n(f;1)=f(1).
-                \]
-            </section>
+            <p>The Bernstein basis polynomials are</p>
+            \[
+            b_{k,n}(x)=\binom{n}{k}x^k(1-x)^{n-k}.
+            \]
+        </section>
 
-            <section class="theorem-box">
-                <h3>3. Bernstein Approximation Theorem</h3>
-                <p>If \(f\in C[0,1]\), then</p>
-                \[
-                \boxed{\lim_{n\to\infty}\|B_n(f)-f\|_\infty=0.}
-                \]
-                <p>That is, Bernstein polynomials converge uniformly to \(f\) on \([0,1]\).</p>
-            </section>
-        </article>
-        <a class="back-link" href="../index.html">← Back to Mathematical Notes</a>
-    </main>
+        <section class="theorem-box">
+            <h3>Bernstein Approximation Theorem</h3>
+            <p>If \(f\in C[0,1]\), then</p>
+            \[
+            \boxed{
+            \lim_{n\to\infty}\|B_n(f)-f\|_\infty=0.
+            }
+            \]
+            <p>Thus, Bernstein polynomials converge uniformly to \(f\) on \([0,1]\).</p>
+        </section>
+    </article>
 
-    <footer class="site-footer">
-        <p>Mathematical Notes Library</p>
-    </footer>
+    <a class="back-link" href="../index.html">← Back to Mathematical Notes</a>
+</main>
+
+<footer class="site-footer">
+    <p>Mathematical Notes Library</p>
+    <p>Definitions · Theorems · Mathematical Notes</p>
+</footer>
 </body>
 </html>
