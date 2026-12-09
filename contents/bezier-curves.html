@@ -91,29 +91,17 @@
 
         <h2>3. Important Properties</h2>
 
-        <section class="property-box">
-            <h3>Endpoint Interpolation</h3>
-
-            <p>The Bézier curve passes through its first and last control points:</p>
-
-            \[
-            B(0)=P_0,\qquad B(1)=P_n.
-            \]
-        </section>
-
-        <section class="property-box">
-            <h3>Convex Hull Property</h3>
-
-            <p>Since \(b_{k,n}(t)\geq0\) and
-            \(\sum_{k=0}^{n}b_{k,n}(t)=1\), the Bézier curve is a convex combination of its control points. Hence,</p>
-
-            \[
-            \boxed{
-            B(t)\in\operatorname{Conv}
-            \{P_0,P_1,\ldots,P_n\}.
-            }
-            \]
-        </section>
+       <section class="property-box">
+        <h3>Important Properties</h3>
+    
+        <p><strong>Endpoint Interpolation:</strong> \(B(0)=P_0,\quad B(1)=P_n.\)</p>
+    
+        <p><strong>Convex Hull Property:</strong> Since \(b_{k,n}(t)\geq0\) and \(\sum_{k=0}^{n}b_{k,n}(t)=1\),</p>
+    
+        \[
+        \boxed{B(t)\in\operatorname{Conv}\{P_0,P_1,\ldots,P_n\}.}
+        \]
+    </section>
 
     </article>
 
