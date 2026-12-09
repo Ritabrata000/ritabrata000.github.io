@@ -31,7 +31,6 @@
         B_n(f;x)=\sum_{k=0}^{n}f\left(\frac{k}{n}\right)
         \binom{n}{k}x^k(1-x)^{n-k}.
         \]
-
         The Bernstein basis polynomials are
         \[
         b_{k,n}(x)=\binom{n}{k}x^k(1-x)^{n-k}.
@@ -41,7 +40,7 @@
 
         **Positivity:**
         \[
-        b_{k,n}(x)\geq 0,\quad x\in[0,1].
+        b_{k,n}(x)\geq0,\quad x\in[0,1].
         \]
 
         **Partition of Unity:**
@@ -66,7 +65,7 @@
         <h2>2. Bézier Curves</h2>
 
         <h3>Definition</h3>
-        Given control points \(P_0,P_1,\ldots,P_n\), the Bézier curve is defined by
+        Given control points \(P_0,P_1,\ldots,P_n\), the Bézier curve is
         \[
         B(t)=\sum_{k=0}^{n}
         \binom{n}{k}(1-t)^{n-k}t^kP_k,
@@ -95,8 +94,7 @@
 
         **Endpoint Tangents:**
         \[
-        B'(0)=n(P_1-P_0),
-        \qquad
+        B'(0)=n(P_1-P_0),\qquad
         B'(1)=n(P_n-P_{n-1}).
         \]
 
