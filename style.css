@@ -1,5 +1,182 @@
 
-/* Definition Box - Soft Green */
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: light;
+    --navy: #183b35;
+    --green: #4d8b68;
+    --green-dark: #326b4d;
+    --green-soft: #edf7ef;
+    --green-border: #b9d8bf;
+    --text: #263b36;
+    --muted: #64756f;
+    --surface: #ffffff;
+    --line: #e2ebe5;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: Georgia, "Times New Roman", serif;
+    background: linear-gradient(180deg, #f1f7f2 0, #f7f9f7 360px, #f7f9f7 100%);
+    color: var(--text);
+    line-height: 1.75;
+}
+
+.site-header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #183b35, #326b4d);
+    color: #fff;
+    text-align: center;
+    padding: 56px 18px 62px;
+    box-shadow: 0 8px 24px rgba(24, 59, 53, 0.16);
+}
+
+.site-header::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    right: max(-100px, calc((100% - 1100px) / 2));
+    top: -190px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.035),
+                0 0 0 58px rgba(255, 255, 255, 0.025);
+    pointer-events: none;
+}
+
+.site-header h1 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: clamp(28px, 4vw, 38px);
+    line-height: 1.25;
+}
+
+.site-header p {
+    position: relative;
+    z-index: 1;
+    margin: 12px 0 0;
+    color: #dcebe0;
+    font-size: 1.05rem;
+}
+
+.container {
+    width: min(940px, 100%);
+    margin: 42px auto;
+    padding: 0 22px;
+    flex: 1;
+}
+
+.intro,
+.subject-section,
+.note-content {
+    margin-bottom: 26px;
+    padding: clamp(22px, 4vw, 34px);
+    border: 1px solid rgba(185, 216, 191, 0.65);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 8px 26px rgba(30, 66, 49, 0.07);
+}
+
+h2 {
+    color: var(--navy);
+    line-height: 1.35;
+}
+
+.subject-section > h2,
+.note-content > h2 {
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--line);
+}
+
+.note-list {
+    display: grid;
+    gap: 13px;
+}
+
+.note-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 17px 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fcfefc;
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease,
+                transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.note-item:hover {
+    transform: translateY(-2px);
+    border-color: #9dc9a7;
+    background: #f0f8f1;
+    box-shadow: 0 6px 16px rgba(50, 107, 77, 0.1);
+}
+
+.note-item:focus-visible,
+.back-link:focus-visible {
+    outline: 3px solid #8dc49a;
+    outline-offset: 4px;
+}
+
+.note-number {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.note-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.note-info strong {
+    display: block;
+    color: var(--navy);
+}
+
+.note-info small {
+    color: var(--muted);
+}
+
+.arrow {
+    color: var(--green);
+    font-size: 24px;
+    transition: transform 0.2s ease;
+}
+
+.note-item:hover .arrow {
+    transform: translateX(4px);
+}
+
+/* Content headings */
+.note-content h3 {
+    margin-top: 24px;
+    color: var(--green-dark);
+}
+
+/* Definition Box - Light Green */
 .definition-box {
     margin: 20px 0 26px;
     padding: 20px 22px;
@@ -15,7 +192,7 @@
     color: #326b4d;
 }
 
-/* Theorem Box - Soft Blue */
+/* Theorem Box - Light Blue */
 .theorem-box {
     margin: 20px 0 26px;
     padding: 20px 22px;
@@ -31,7 +208,7 @@
     color: #355b8b;
 }
 
-/* Property Box - Soft Pink */
+/* Property Box - Light Pink */
 .property-box {
     margin: 18px 0;
     padding: 18px 22px;
@@ -53,11 +230,93 @@
     margin-bottom: 0;
 }
 
-/* KaTeX equation overflow */
+/* KaTeX equation rendering */
 .note-content .katex-display {
     max-width: 100%;
     margin: 0.8em 0;
     overflow-x: auto;
     overflow-y: hidden;
     padding: 4px 0 8px;
+}
+
+.note-content .katex-display > .katex {
+    white-space: nowrap;
+}
+
+/* Navigation */
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--green-dark);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: #214f38;
+    text-decoration: underline;
+}
+
+.note-content hr {
+    margin: 34px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
+/* Footer */
+.site-footer {
+    margin-top: auto;
+    padding: 24px;
+    background: #183b35;
+    color: #e5f0e8;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 4px;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .site-header {
+        padding: 42px 18px 46px;
+    }
+
+    .container {
+        margin: 26px auto;
+        padding: 0 14px;
+    }
+
+    .intro,
+    .subject-section,
+    .note-content {
+        padding: 20px 18px;
+        border-radius: 13px;
+    }
+
+    .note-item {
+        gap: 11px;
+        padding: 14px 12px;
+    }
+
+    .note-number {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .definition-box,
+    .theorem-box,
+    .property-box {
+        padding: 17px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
 }
