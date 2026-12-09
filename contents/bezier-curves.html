@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bezier Curves | Mathematical Notes</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+    <script defer src="../math.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <h1>Bézier Curves</h1>
+    <p>Approximation Theory and Geometric Design</p>
+</header>
+
+<main class="container">
+
+    <a class="back-link" href="../index.html">
+        ← Back to Mathematical Notes
+    </a>
+
+    <article class="note-content">
+
+        <h2>1. Introduction</h2>
+
+        <p>
+            Bézier curves are parametric curves used
+            extensively in computer graphics, animation
+            and geometric modelling.
+
+            They are constructed using Bernstein basis
+            polynomials.
+        </p>
+
+        <h2>2. Mathematical Definition</h2>
+
+        <p>
+            Given control points P₀, P₁, ..., Pₙ,
+            the Bézier curve is defined as
+        </p>
+
+        <div class="equation">
+        $$
+        B(t)=\sum_{k=0}^{n}
+        \binom{n}{k}(1-t)^{n-k}t^kP_k,
+        \quad 0\leq t\leq 1.
+        $$
+        </div>
+
+        <h2>3. Important Properties</h2>
+
+        <h3>3.1 Endpoint Interpolation</h3>
+
+        $$
+        B(0)=P_0,\qquad B(1)=P_n.
+        $$
+
+        <h3>3.2 Convex Hull Property</h3>
+
+        <p>
+            The entire Bézier curve lies inside
+            the convex hull of its control points.
+        </p>
+
+        Since the Bernstein basis functions satisfy
+
+        $$
+        b_{k,n}(t)\geq 0
+        $$
+
+        and
+
+        $$
+        \sum_{k=0}^{n}b_{k,n}(t)=1,
+        $$
+
+        we have
+
+        $$
+        B(t)=\sum_{k=0}^{n}b_{k,n}(t)P_k.
+        $$
+
+        Thus, B(t) is a convex combination of
+        the control points. Consequently,
+
+        $$
+        B(t)\in\operatorname{Conv}
+        \{P_0,P_1,\ldots,P_n\}.
+        $$
+
+        <h3>3.3 Endpoint Tangents</h3>
+
+        $$
+        B'(0)=n(P_1-P_0)
+        $$
+
+        $$
+        B'(1)=n(P_n-P_{n-1}).
+        $$
+
+        <h3>3.4 Affine Invariance</h3>
+
+        Applying an affine transformation to the
+        control points produces the same affine
+        transformation of the Bézier curve.
+
+        <h2>4. Applications</h2>
+
+        <ul>
+            <li>Computer graphics.</li>
+            <li>Font and character design.</li>
+            <li>Animation.</li>
+            <li>Geometric modelling.</li>
+        </ul>
+
+        <h2>5. Conclusion</h2>
+
+        <p>
+            Bézier curves demonstrate a beautiful
+            geometrical application of Bernstein
+            polynomials.
+        </p>
+
+    </article>
+
+    <a class="back-link" href="../index.html">
+        ← Back to Mathematical Notes
+    </a>
+
+</main>
+
+<footer>
+    <p>Mathematical Notes Library</p>
+</footer>
+
+</body>
+</html>
