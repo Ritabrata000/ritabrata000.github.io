@@ -18,14 +18,15 @@
 .property-box {
     margin: 18px 0;
     padding: 18px 22px;
-    background: linear-gradient(135deg, #fbf6ec, #f8f0df);
-    border: 1px solid #ead9b5;
-    border-left: 5px solid #c49b54;
+    background: linear-gradient(135deg, #fff3f6, #fce8ef);
+    border: 1px solid #efc5d2;
+    border-left: 5px solid #d98ba5;
     border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(180, 100, 130, 0.06);
 }
 
 .property-box h3 {
-    color: #896a32;
+    color: #a65373;
     margin-top: 0;
 }
 
